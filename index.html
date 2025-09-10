@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <title>Bragança Roleplay - Loja</title>
+  <style>
+    :root {
+      --cor-principal: #000000; /* Preto */
+      --cor-secundaria: #007BFF; /* Azul */
+      --cor-texto: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--cor-principal);
+      color: var(--cor-texto);
+      font-family: "Poppins", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: var(--cor-principal);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--cor-secundaria);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      color: var(--cor-secundaria);
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    nav a,
+    .discord-btn {
+      margin-left: 1rem;
+      text-decoration: none;
+      color: var(--cor-texto);
+      transition: color 0.3s, background 0.3s;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--cor-secundaria);
+    }
+
+    .discord-btn {
+      background: var(--cor-secundaria);
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .discord-btn:hover {
+      background: #0056b3;
+      color: #fff;
+    }
+
+    .banner {
+      background: url('banner-gta.png') center/cover no-repeat;
+      height: 350px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    .banner h2 {
+      font-size: 2.5rem;
+      color: var(--cor-texto);
+      text-shadow: 2px 2px 4px #000;
+    }
+
+    .banner button {
+      margin-top: 1rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      background: var(--cor-secundaria);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: 600;
+    }
+
+    .banner button:hover {
+      background: #0056b3;
+    }
+
+    section {
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    /* Loja */
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card {
+      background: #141c24;
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: left;
+      color: #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 16px rgba(0, 123, 255, 0.4);
+    }
+
+    .card:active {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 123, 255, 0.3);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    .card strong {
+      color: #60a5fa;
+      font-size: 1.1rem;
+    }
+
+    .card button,
+    .pix-btn,
+    .copy-btn {
+      background-color: #3b82f6;
+      border: none;
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s ease;
+      margin-top: 0.5rem;
+    }
+
+    .card button:hover,
+    .pix-btn:hover,
+    .copy-btn:hover {
+      background-color: #2563eb;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 9999px;
+      margin-right: 0.4rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .badge.vip {
+      background-color: #facc15;
+      color: #1e293b;
+    }
+
+    .badge.moeda {
+      background-color: #38bdf8;
+      color: #1e293b;
+    }
+
+    .badge.itens {
+      background-color: #34d399;
+      color: #1e293b;
+    }
+
+    .badge.destaque {
+      background-color: #ef4444;
+      color: #fff;
+    }
+
+    .ip-box {
+      background: #111;
+      padding: 1rem;
+      border-radius: 10px;
+      display: inline-block;
+      margin-top: 1rem;
+      border: 1px solid var(--cor-secundaria);
+      font-size: 1.2rem;
+      font-weight: bold;
+      font-family: monospace;
+    }
+
+    .pix-info {
+      display: none;
+      background: #222;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      border: 1px dashed var(--cor-secundaria);
+    }
+
+    .pix-info img {
+      margin-top: 0.5rem;
+      max-width: 150px;
+      border-radius: 8px;
+      border: 1px solid var(--cor-secundaria);
+    }
+
+    .pix-instrucao {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #ccc;
+    }
+
+    .loja-aviso {
+      margin-top: 2rem;
+      padding: 1rem;
+      background: #111;
+      border: 1px solid var(--cor-secundaria);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: #ccc;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    /* Passo a passo de conectar */
+    .passo-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: left;
+    }
+
+    .passo-card {
+      background-color: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      color: #fff;
+    }
+
+    .passo-card .numero {
+      width: 35px;
+      height: 35px;
+      background: #3b82f6;
+      color: #fff;
+      font-weight: bold;
+      font-size: 1.2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .passo-card h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .passo-card p {
+      margin: 0.3rem 0 0.8rem 0;
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .btn-verde {
+      background: #22c55e;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+      display: inline-block;
+    }
+
+    .btn-verde:hover {
+      background: #16a34a;
+    }
+
+    .ip-box-conectar {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 1rem;
+      border-radius: 8px;
+      font-family: monospace;
+      color: #60a5fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+      cursor: default;
+    }
+
+    .ip-box-conectar span {
+      font-size: 1rem;
+      flex: 1;
+      user-select: all;
+    }
+
+    .ip-box-conectar button {
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+      margin-top: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .ip-box-conectar button:hover {
+      background: #334155;
+    }
+
+    footer {
+      background: var(--cor-principal);
+      color: var(--cor-texto);
+      text-align: center;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid var(--cor-secundaria);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    /* Links dentro do texto */
+    a {
+      color: var(--cor-secundaria);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <body class="animate__animated animate__fadeIn">
+
+  <header>
+    <h1>Bragança Roleplay</h1>
+    <nav>
+      <a href="#loja">Loja</a>
+      <a href="#conectar">Como Conectar</a>
+      <a href="https://discord.gg/HbSzGeYpfJ" target="_blank" class="discord-btn">Discord</a>
+    </nav>
+  </header>
+
+<section class="banner animate__animated animate__fadeIn" aria-label="Bem-vindo ao Bragança Roleplay">
+    <h2>Bem-vindo ao Bragança Roleplay!</h2>
+    <button onclick="document.getElementById('loja').scrollIntoView({behavior: 'smooth'})">Visitar Loja</button>
+  </section>
+
+  <section id="loja" aria-label="Loja de produtos do servidor">
+    <h2>Loja</h2>
+    <p>Adquira VIP, Dinheiro no jogo e Itens para melhorar sua experiência!</p>
+
+    <div class="produtos">
+  <!-- Card 1 -->
+<div class="card animate__animated animate__fadeInUp">
+  <div class="badge vip">VIP</div>
+  <h3>VIP Bronze - 30 dias</h3>
+  <p>Benefícios exclusivos por 30 dias.</p>
+  <strong>R$ 15,00</strong>
+  <br />
+  <button onclick="mostrarPix('pix-vip-bronze')">Pagar com PIX</button>
+  <a href="https://www.paypal.com/paypalme/bragancaroleplay/15" target="_blank">
+    <button>Pagar com PayPal</button>
+  </a>
+  <div id="pix-vip-bronze" class="pix-info">
+    <p>Use este código PIX para pagar:</p>
+    <code>00020126360014BR.GOV.BCB.PIX0136vipbronzexyz jhfuisdhfuifhdhfhfdhhhdfshdfsufhu</code>
+    <p>Envie o comprovante para o Discord Oficial.</p>
+  </div>
+</div>
+
+  <!-- Card 2 -->
+<div class="card animate__animated animate__fadeInUp">
+    <div class="badge moeda">Dinheiro</div>
+    <h3>Dinheiro no Jogo</h3>
+    <p>R$ 10.000 para gastar no servidor.</p>
+    <strong>R$ 10,00</strong>
+    <br />
+    <button onclick="mostrarPix('pix-dinheiro')">Pagar com PIX</button>
+    <a href="https://www.paypal.com/paypalme/bragancaroleplay/15" target="_blank">
+  <button>Pagar com PayPal</button>
+</a>
+
+    <div id="pix-dinheiro" class="pix-info">
+      <p>Use este código PIX para pagar:</p>
+      <code>00020126360014BR.GOV.BCB.PIX0136vipbronzexyz
+        jhfuisdhfuifhdhfhfdhhhdfshdfsufhu</code>
+      <p>Envie o comprovante para o Discord Oficial.</p>
+    </div>
+  </div>
+
+  <!-- Card 3 -->
+<div class="card animate__animated animate__fadeInUp">
+    <div class="badge itens">Itens</div>
+    <h3>Kit Inicial</h3>
+    <p>Inclui itens básicos para começar sua aventura.</p>
+    <strong>R$ 5,00</strong>
+    <br />
+    <button onclick="mostrarPix('pix-kit-inicial')">Pagar com PIX</button>
+    <a href="https://www.paypal.com/paypalme/bragancaroleplay/15" target="_blank">
+  <button>Pagar com PayPal</button>
+</a>
+
+    <div id="pix-kit-inicial" class="pix-info">
+      <p>Use este código PIX para pagar:</p>
+      <code>00020126360014BR.GOV.BCB.PIX0136vipbronzexyz
+        jhfuisdhfuifhdhfhfdhhhdfshdfsufhu</code>
+      <p>Envie o comprovante para o Discord Oficial.</p>
+    </div>
+  </div>
+
+  <!-- NOVOS CARDS ABAIXO -->
+
+  <!-- Card 4 -->
+<div class="card animate__animated animate__fadeInUp">
+    <div class="badge vip">VIP</div>
+    <h3>VIP Prata - 30 dias</h3>
+    <p>Ainda mais benefícios que o Bronze!</p>
+    <strong>R$ 25,00</strong>
+    <br />
+    <button onclick="mostrarPix('pix-vip-prata')">Pagar com PIX</button>
+    <a href="https://www.paypal.com/paypalme/bragancaroleplay/15" target="_blank">
+  <button>Pagar com PayPal</button>
+</a>
+
+    <div id="pix-vip-prata" class="pix-info">
+      <p>Use este código PIX para pagar:</p>
+      <code>00020126360014BR.GOV.BCB.PIX0136vipbronzexyz
+        jhfuisdhfuifhdhfhfdhhhdfshdfsufhu</code>
+      <p>Envie o comprovante para o Discord Oficial.</p>
+    </div>
+  </div>
+
+  <!-- Card 5 -->
+<div class="card animate__animated animate__fadeInUp">
+    <div class="badge moeda">Dinheiro</div>
+    <h3>Dinheiro VIP</h3>
+    <p>R$ 50.000 para gastar no servidor.</p>
+    <strong>R$ 35,00</strong>
+    <br />
+    <button onclick="mostrarPix('pix-dinheiro-vip')">Pagar com PIX</button>
+    <a href="https://www.paypal.com/paypalme/bragancaroleplay/15" target="_blank">
+  <button>Pagar com PayPal</button>
+</a>
+
+    <div id="pix-dinheiro-vip" class="pix-info">
+      <p>Use este código PIX para pagar:</p>
+      <code>00020126360014BR.GOV.BCB.PIX0136vipbronzexyz
+        jhfuisdhfuifhdhfhfdhhhdfshdfsufhu</code>
+      <p>Envie o comprovante para o Discord Oficial.</p>
+    </div>
+  </div>
+
+  <!-- Card 6 -->
+<div class="card animate__animated animate__fadeInUp">
+    <div class="badge itens">Itens</div>
+    <h3>Kit Profissional</h3>
+    <p>Itens avançados para jogadores experientes.</p>
+    <strong>R$ 20,00</strong>
+    <br />
+    <button onclick="mostrarPix('pix-kit-pro')">Pagar com PIX</button>
+    <a href="https://www.paypal.com/paypalme/bragancaroleplay/15" target="_blank">
+  <button>Pagar com PayPal</button>
+</a>
+
+    <div id="pix-kit-pro" class="pix-info">
+      <p>Use este código PIX para pagar:</p>
+      <code>00020126360014BR.GOV.BCB.PIX0136vipbronzexyz
+        jhfuisdhfuifhdhfhfdhhhdfshdfsufhu</code>
+      <p>Envie o comprovante para o Discord Oficial.</p>
+    </div>
+  </div>
+</div>
+
+    <div class="loja-aviso">
+      <p><strong>Atenção:</strong> Após realizar o pagamento via PIX, envie o comprovante para nosso Discord para validação. Você receberá os itens/vantagens dentro de até 24 horas.</p>
+    </div>
+  </section>
+
+  <section id="conectar" aria-label="Passo a passo para conectar no servidor">
+    <h2>Como Conectar</h2>
+    <div class="passo-container">
+      <div class="passo-card">
+        <div class="numero">1</div>
+        <div>
+          <h3>Baixe o MTA:SA</h3>
+          <p>Faça o download do Multi Theft Auto no site oficial: <a href="https://mtasa.com" target="_blank" rel="noopener noreferrer" class="btn-verde">mtasa.com</a></p>
+        </div>
+      </div>
+
+      <div class="passo-card">
+        <div class="numero">2</div>
+        <div>
+          <h3>Instale o MTA:SA</h3>
+          <p>Siga o assistente de instalação para concluir o processo no seu computador.</p>
+        </div>
+      </div>
+
+      <div class="passo-card">
+        <div class="numero">3</div>
+        <div>
+          <h3>Abra o MTA:SA</h3>
+          <p>Após a instalação, inicie o MTA:SA e acesse a aba de servidores.</p>
+        </div>
+      </div>
+
+      <div class="passo-card">
+        <div class="numero">4</div>
+        <div>
+          <h3>Adicione o servidor</h3>
+          <p>Insira o IP do nosso servidor para conectar:</p>
+          <div class="ip-box-conectar">
+            <span>mtasa://189.127.164.145:22650 </span>
+            <button onclick="copyIp()">Copiar IP</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:1.5rem; max-width:700px; margin-left:auto; margin-right:auto;">
+      Depois de adicionar o IP, conecte-se e aproveite o Bragança Roleplay! Para dúvidas, acesse nosso Discord: 
+      <a href="https://discord.gg/HbSzGeYpfJ" target="_blank" rel="noopener noreferrer" class="btn-verde">Entrar no Discord</a>.
+    </p>
+  </section>
+
+  <footer>
+    <div style="max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.5rem; padding:2rem 1rem;">
+    
+    <!-- Sobre -->
+    <div style="flex:1; min-width:200px;">
+      <h3 style="color:#60a5fa; margin-bottom:0.5rem;">Bragança Roleplay</h3>
+      <p style="color:#cbd5e1; font-size:0.9rem;">
+        Servidor de MTA Roleplay focado em diversão, comunidade e experiência imersiva. Junte-se a nós!
+      </p>
+    </div>
+
+    <!-- Links Úteis -->
+    <div style="flex:1; min-width:150px;">
+      <h3 style="color:#60a5fa; margin-bottom:0.5rem;">Links</h3>
+      <ul style="list-style:none; padding:0; color:#cbd5e1; font-size:0.9rem;">
+        <li><a href="#loja" style="color:#cbd5e1; text-decoration:none;">Loja</a></li>
+        <li><a href="#conectar" style="color:#cbd5e1; text-decoration:none;">Como Conectar</a></li>
+        <li><a href="https://discord.gg/HbSzGeYpfJ" target="_blank" style="color:#cbd5e1; text-decoration:none;">Discord</a></li>
+      </ul>
+    </div>
+
+    <!-- Contato / Redes Sociais -->
+    <div style="flex:1; min-width:200px;">
+      <h3 style="color:#60a5fa; margin-bottom:0.5rem;">Contato</h3>
+      <p style="color:#cbd5e1; font-size:0.9rem; margin-bottom:0.5rem;">Email: suporte@bragancaroleplay.com</p>
+      <div style="display:flex; gap:0.5rem;">
+        <a href="https://twitter.com" target="_blank" style="color:#60a5fa; font-size:1.2rem;">🐦</a>
+        <a href="https://facebook.com" target="_blank" style="color:#60a5fa; font-size:1.2rem;">📘</a>
+        <a href="https://instagram.com" target="_blank" style="color:#60a5fa; font-size:1.2rem;">📸</a>
+        <a href="https://discord.gg/HbSzGeYpfJ" target="_blank" style="color:#60a5fa; font-size:1.2rem;">💬</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="border-top:1px solid #2563eb; text-align:center; padding:1rem 0; font-size:0.85rem; color:#cbd5e1;">
+    &copy; 2025 Bragança Roleplay. Todos os direitos reservados.
+  </div>
+
+  </footer>
+
+  <script>
+    function mostrarPix(id) {
+      // Esconde todos os pix-info
+      document.querySelectorAll('.pix-info').forEach(div => {
+        if(div.id === id) {
+          div.style.display = div.style.display === 'block' ? 'none' : 'block';
+        } else {
+          div.style.display = 'none';
+        }
+      });
+    }
+
+    function copyIp() {
+      const ipText = document.querySelector('.ip-box-conectar span').textContent;
+      navigator.clipboard.writeText(ipText).then(() => {
+        alert('IP copiado para a área de transferência!');
+      }).catch(() => {
+        alert('Erro ao copiar o IP.');
+      });
+    }
+  </script>
+</body>
+</html>
